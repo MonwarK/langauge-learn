@@ -85,30 +85,38 @@ Do not install or use new libraries without user approval.
 
 ## Architecture Guidelines
 
-Use this structure unless there is a strong reason to change it:
+Use this structure unless there is a strong reason to change it.
+
+All source code lives inside `src/`. Static assets and config files stay at the project root.
 
 ```txt
-app/
-  (auth)/
-  (tabs)/
-  lesson/
-components/
-constants/
-data/
-hooks/
-lib/
-store/
-types/
+src/
+  app/
+    (auth)/
+    (tabs)/
+    lesson/
+  components/
+  constants/
+  data/
+  hooks/
+  lib/
+  store/
+  types/
 assets/
+global.css
 ```
 
-### app/
+Import source files with the `@/` alias, which points to `src/` (for example `@/components/Button`). Import assets with `@/assets/...`.
+
+When this file mentions a folder such as `app/`, `components/`, `constants/`, `data/`, `lib/` or `store/`, it means that folder inside `src/`.
+
+### src/app/
 
 Use this for routes and screens only.
 
 Screens should compose components and call hooks/stores, but should not contain large reusable UI blocks or complex business logic.
 
-### components/
+### src/components/
 
 Create a component only when:
 
@@ -288,9 +296,9 @@ Use centralized image imports.
 
 Before using any image asset:
 
-1. Check if `constants/images.ts` exists.
+1. Check if `src/constants/images.ts` exists.
 2. If it does not exist, create it.
-3. Import and export all app images from `constants/images.ts`.
+3. Import and export all app images from `src/constants/images.ts`.
 4. Use images through the centralized object.
 
 Example:
@@ -315,14 +323,14 @@ Do not require/import image assets directly inside screens or components unless 
 
 ---
 
-## data/
+## src/data/
 
 Use this for hardcoded lesson content.
 
 Example:
 
 ```txt
-data/
+src/data/
   languages.ts
   lessons.ts
 ```
@@ -331,7 +339,7 @@ Lesson content should be typed.
 
 ---
 
-## store/
+## src/store/
 
 Use Zustand stores here.
 
@@ -348,14 +356,14 @@ Use AsyncStorage persistence where needed.
 
 ---
 
-## lib/
+## src/lib/
 
 Use this for external service helpers.
 
 Examples:
 
 ```txt
-lib/
+src/lib/
   clerk.ts
   stream.ts
   api.ts

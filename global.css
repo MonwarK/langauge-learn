@@ -3,3 +3,105 @@
 @import "tailwindcss/utilities.css";
 
 @import "nativewind/theme";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  /* Brand */
+  --color-primary: #3358ef;
+  --color-primary-soft: #eef1fe;
+  --color-primary-border: #c3cdfb;
+
+  /* Lime accent (streaks, completed states) */
+  --color-accent: #def59c;
+  --color-accent-soft: #e6f6b4;
+  --color-accent-strong: #d4f25a;
+  --color-accent-ink: #4a5a10;
+
+  /* Neutrals */
+  --color-ink: #15171e;
+  --color-muted: #6e7180;
+  --color-faint: #a3a4ad;
+  --color-line: #e8e7e1;
+  --color-track: #e4e3dc;
+  --color-canvas: #f6f5ef;
+  --color-locked: #f3f3f0;
+
+  /* Feedback */
+  --color-danger: #e5484d;
+
+  /* Inter (loaded with @expo-google-fonts/inter in app/_layout.tsx) */
+  --font-sans: "Inter_400Regular";
+  --font-inter: "Inter_400Regular";
+  --font-inter-medium: "Inter_500Medium";
+  --font-inter-semibold: "Inter_600SemiBold";
+  --font-inter-bold: "Inter_700Bold";
+  --font-inter-extrabold: "Inter_800ExtraBold";
+}
+
+/* ---------- Reusable utilities (BEM: block__element--modifier) ---------- */
+
+/* Button */
+@utility button {
+  @apply h-12 items-center justify-center rounded-xl active:opacity-80;
+}
+@utility button--primary {
+  @apply bg-primary;
+}
+@utility button--secondary {
+  @apply border border-line bg-white;
+}
+@utility button__label--primary {
+  @apply font-inter-semibold text-[15px] text-white;
+}
+@utility button__label--secondary {
+  @apply font-inter-medium text-[15px] text-muted;
+}
+
+/* Surface: white box with hairline border (inputs, options, chips) */
+@utility surface {
+  @apply rounded-xl border border-line bg-white;
+}
+@utility surface--selected {
+  @apply rounded-xl border-[1.5px] border-primary bg-primary-soft;
+}
+
+/* Prompt card: soft blue exercise card */
+@utility prompt-card {
+  @apply rounded-2xl bg-primary-soft p-5;
+}
+
+/* Hero card: solid blue promo card (resume lesson, weekly challenge) */
+@utility hero-card {
+  @apply rounded-2xl bg-primary p-5;
+}
+@utility hero-card__title {
+  @apply mt-3 font-inter-bold text-2xl text-white;
+}
+@utility hero-card__subtitle {
+  @apply font-inter text-xs text-white/80;
+}
+
+/* Badge: square icon / number tile */
+@utility badge {
+  @apply size-10 items-center justify-center rounded-xl;
+}
+@utility badge--accent {
+  @apply bg-accent-soft;
+}
+@utility badge--primary {
+  @apply bg-primary;
+}
+@utility badge--locked {
+  @apply bg-white;
+}
+
+/* Typography */
+@utility overline {
+  @apply font-inter-semibold text-[10px] uppercase tracking-wider;
+}
+@utility label {
+  @apply font-inter-semibold text-xs text-ink;
+}
+@utility caption {
+  @apply font-inter text-[11px] text-muted;
+}
