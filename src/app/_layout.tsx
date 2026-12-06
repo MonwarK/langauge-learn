@@ -14,6 +14,8 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
+import { useLanguageStore } from "@/store/languageStore";
+
 const clerkKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
 
 if (!clerkKey) {
@@ -22,7 +24,8 @@ if (!clerkKey) {
 
 const publishableKey: string = clerkKey;
 
-// Keep the splash screen visible while fonts and the Clerk session load.
+// Keep the splash screen visible while fonts, the Clerk session
+// and the saved language load.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -35,6 +38,7 @@ export default function RootLayout() {
 
 function RootNavigator() {
   const { isLoaded, isSignedIn } = useAuth();
+  const languageLoaded = useLanguageStore((state) => state.hasHydrated);
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -45,7 +49,7 @@ function RootNavigator() {
 
   // Never block the app forever: continue even if fonts failed to load.
   const fontsReady = fontsLoaded || fontError !== null;
-  const isReady = fontsReady && isLoaded;
+  const isReady = fontsReady && isLoaded && languageLoaded;
 
   useEffect(() => {
     if (fontError) console.warn("Failed to load fonts:", fontError);
@@ -66,6 +70,7 @@ function RootNavigator() {
       {/* Only signed-in users can open these screens */}
       <Stack.Protected guard={!!isSignedIn}>
         <Stack.Screen name="choose-language" />
+        <Stack.Screen name="(tabs)" />
       </Stack.Protected>
     </Stack>
   );

@@ -10,12 +10,18 @@ import { Button } from "@/components/Button";
 import { LanguageOption } from "@/components/LanguageOption";
 import { colors } from "@/constants/colors";
 import { languages } from "@/data/languages";
+import { useLanguageStore } from "@/store/languageStore";
 import type { LanguageId } from "@/types/language";
 
 // Only reachable when signed in (see the Stack.Protected guard in app/_layout.tsx).
 export default function ChooseLanguage() {
   const { signOut } = useAuth();
-  const [selectedId, setSelectedId] = useState<LanguageId>("es");
+  const savedLanguageId = useLanguageStore((state) => state.selectedLanguageId);
+  const setLanguage = useLanguageStore((state) => state.setLanguage);
+  // Start on the saved language when changing it from the home screen.
+  const [selectedId, setSelectedId] = useState<LanguageId>(
+    savedLanguageId ?? "es",
+  );
 
   const selectedLanguage =
     languages.find((language) => language.id === selectedId) ?? languages[0];
@@ -27,8 +33,14 @@ export default function ChooseLanguage() {
     else signOut();
   };
 
-  // TODO: save the selected language and open the home screen.
-  const handleContinue = () => {};
+  const handleContinue = () => {
+    setLanguage(selectedId);
+
+    // Opened from the home screen's flag button: just go back.
+    // Opened right after signing in: replace this screen with home.
+    if (router.canGoBack()) router.back();
+    else router.replace("/learn");
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>

@@ -5,4 +5,6 @@ export type Language = {
   name: string;
   flag: string;
   tagline: string;
+  /** "Hello" in this language, shown on the home screen greeting. */
+  greeting: string;
 };

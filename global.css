@@ -26,6 +26,9 @@
   --color-canvas: #f6f5ef;
   --color-locked: #f3f3f0;
 
+  /* Peach accent (not-started modules) */
+  --color-peach: #fde2d4;
+
   /* Feedback */
   --color-danger: #e5484d;
 
@@ -98,6 +101,12 @@
 /* Badge: square icon / number tile */
 @utility badge {
   @apply size-10 items-center justify-center rounded-xl;
+}
+@utility badge--lg {
+  @apply size-12;
+}
+@utility badge--peach {
+  @apply bg-peach;
 }
 @utility badge--accent {
   @apply bg-accent-soft;
