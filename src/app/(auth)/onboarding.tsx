@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { ArrowRight } from "lucide-react-native";
 import {
@@ -16,9 +17,8 @@ import { colors } from "@/constants/colors";
 import { images } from "@/constants/images";
 
 export default function Onboarding() {
-  // TODO: wire these up once the sign-up / sign-in screens exist.
-  const handleStart = () => {};
-  const handleLogIn = () => {};
+  const handleStart = () => router.push("/sign-up");
+  const handleLogIn = () => router.push("/sign-in");
 
   return (
     <SafeAreaView style={styles.safeArea}>

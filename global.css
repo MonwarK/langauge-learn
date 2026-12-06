@@ -98,12 +98,29 @@
   @apply bg-white;
 }
 
+/* Auth screens (sign up / sign in) */
+@utility auth__title {
+  @apply mt-7 font-inter-bold text-[30px] leading-10 tracking-tight text-ink;
+}
+@utility auth__divider {
+  @apply mt-6 text-center font-inter text-[13px] text-muted;
+}
+@utility auth__link {
+  @apply mt-6 items-center py-1 active:opacity-60;
+}
+@utility auth__link-label {
+  @apply font-inter-semibold text-[15px] text-primary;
+}
+
 /* Typography */
 @utility overline {
   @apply font-inter-semibold text-[10px] uppercase tracking-wider;
 }
 @utility label {
   @apply font-inter-semibold text-xs text-ink;
+}
+@utility label--lg {
+  @apply font-inter-bold text-[13px] text-ink;
 }
 @utility caption {
   @apply font-inter text-[11px] text-muted;
