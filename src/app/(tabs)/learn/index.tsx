@@ -8,6 +8,7 @@ import { ModuleRow } from "@/components/ModuleRow";
 import { ResumeLessonCard } from "@/components/ResumeLessonCard";
 import { StreakCard } from "@/components/StreakCard";
 import { colors } from "@/constants/colors";
+import { routes } from "@/constants/routes";
 import { languages } from "@/data/languages";
 import { currentLesson, modules } from "@/data/modules";
 import { useLanguageStore } from "@/store/languageStore";
@@ -75,8 +76,11 @@ export default function Learn() {
           <Text className="font-inter-bold text-[22px] text-ink">
             Your learning path
           </Text>
-          {/* TODO: open the full modules list once it exists */}
-          <Pressable hitSlop={8} className="px-3.5 active:opacity-60">
+          <Pressable
+            onPress={() => router.push(routes.allModules)}
+            hitSlop={8}
+            className="px-3.5 active:opacity-60"
+          >
             <Text className="font-inter-semibold text-[13px] text-primary">
               View all
             </Text>
@@ -84,7 +88,8 @@ export default function Learn() {
         </View>
 
         <View className="mt-4 gap-3">
-          {modules.map((module) => (
+          {/* Home shows the first two modules; "View all" lists every module. */}
+          {modules.slice(0, 2).map((module) => (
             <ModuleRow
               key={module.id}
               size="lg"
@@ -92,7 +97,13 @@ export default function Learn() {
               title={module.title}
               description={module.description}
               completedLessons={module.completedLessons}
-              totalLessons={module.totalLessons}
+              totalLessons={module.lessons.length}
+              onPress={() =>
+                router.push({
+                  pathname: "/learn/modules/[id]",
+                  params: { id: module.id },
+                })
+              }
             />
           ))}
         </View>

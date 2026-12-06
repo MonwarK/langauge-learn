@@ -1,6 +1,7 @@
 import { useAuth } from "@clerk/expo";
 import { Redirect } from "expo-router";
 
+import { routes } from "@/constants/routes";
 import { useLanguageStore } from "@/store/languageStore";
 
 // App entry:
@@ -16,5 +17,5 @@ export default function Index() {
 
   if (!isSignedIn) return <Redirect href="/onboarding" />;
   if (!selectedLanguageId) return <Redirect href="/choose-language" />;
-  return <Redirect href="/learn" />;
+  return <Redirect href={routes.learn} />;
 }

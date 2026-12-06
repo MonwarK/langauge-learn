@@ -1,14 +1,16 @@
 import { useAuth } from "@clerk/expo";
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { ArrowLeft, ArrowRight } from "lucide-react-native";
+import { ArrowRight } from "lucide-react-native";
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { BackButton } from "@/components/BackButton";
 import { Button } from "@/components/Button";
 import { LanguageOption } from "@/components/LanguageOption";
 import { colors } from "@/constants/colors";
+import { routes } from "@/constants/routes";
 import { languages } from "@/data/languages";
 import { useLanguageStore } from "@/store/languageStore";
 import type { LanguageId } from "@/types/language";
@@ -39,7 +41,7 @@ export default function ChooseLanguage() {
     // Opened from the home screen's flag button: just go back.
     // Opened right after signing in: replace this screen with home.
     if (router.canGoBack()) router.back();
-    else router.replace("/learn");
+    else router.replace(routes.learn);
   };
 
   return (
@@ -49,15 +51,7 @@ export default function ChooseLanguage() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <Pressable
-          onPress={handleBack}
-          hitSlop={12}
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          className="-ml-0.5 self-start active:opacity-50"
-        >
-          <ArrowLeft size={24} color={colors.ink} strokeWidth={2} />
-        </Pressable>
+        <BackButton onPress={handleBack} />
 
         <Text className="mt-[18px] font-inter-bold text-[30px] leading-[44px] tracking-tight text-ink">
           What will you{"\n"}learn first?

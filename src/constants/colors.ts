@@ -7,6 +7,7 @@ export const colors = {
   ink: "#15171e",
   muted: "#6e7180",
   faint: "#a3a4ad",
+  lockedIcon: "#93968d",
   canvas: "#f6f5ef",
   danger: "#e5484d",
   white: "#ffffff",

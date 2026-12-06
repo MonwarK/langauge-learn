@@ -25,6 +25,8 @@
   --color-track: #e4e3dc;
   --color-canvas: #f6f5ef;
   --color-locked: #f3f3f0;
+  --color-locked-badge: #f0f1eb;
+  --color-locked-icon: #93968d;
 
   /* Peach accent (not-started modules) */
   --color-peach: #fde2d4;
@@ -102,6 +104,9 @@
 @utility badge {
   @apply size-10 items-center justify-center rounded-xl;
 }
+@utility badge--md {
+  @apply size-[43px];
+}
 @utility badge--lg {
   @apply size-12;
 }
@@ -116,6 +121,23 @@
 }
 @utility badge--locked {
   @apply bg-white;
+}
+
+/* Lesson card: lesson row on the module screen */
+@utility lesson-card {
+  @apply h-[73px] flex-row items-center gap-3.5 rounded-2xl active:opacity-70;
+}
+@utility lesson-card--default {
+  @apply bg-white pl-[13px] pr-[19px];
+}
+/* The design draws the border inside the card, so padding drops by 1.5px
+   to keep the badge and text in the same place as the other cards. */
+@utility lesson-card--current {
+  @apply border-[1.5px] border-primary bg-primary-soft pl-[11.5px] pr-[17.5px];
+}
+/* pb nudges the text 2.5px above center, as in the design */
+@utility lesson-card__body {
+  @apply flex-1 gap-1 pb-[5px];
 }
 
 /* Auth screens (sign up / sign in) */
