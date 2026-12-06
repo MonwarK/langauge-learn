@@ -37,6 +37,7 @@ Use the following stack:
 - NativeWind / Tailwind CSS
 - Zustand
 - AsyncStorage
+- Supabase
 - Clerk for authentication
 - Stream / GetStream for video and real-time communication
 - Stream Vision Agents for AI video teacher capability

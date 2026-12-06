@@ -42,7 +42,10 @@
 
 /* Button */
 @utility button {
-  @apply h-12 items-center justify-center rounded-xl active:opacity-80;
+  @apply h-12 flex-row items-center justify-center gap-2 rounded-xl active:opacity-80;
+}
+@utility button--lg {
+  @apply h-14 rounded-2xl;
 }
 @utility button--primary {
   @apply bg-primary;

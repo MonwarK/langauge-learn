@@ -1,15 +1,7 @@
-import { router } from "expo-router";
-import { Text, View } from "react-native";
+import { Redirect } from "expo-router";
 
-import { Button } from "@/components/Button";
-
+// App entry: send new users to onboarding.
+// Later this will check Clerk auth and route signed-in users to the tabs.
 export default function Index() {
-  return (
-    <View className="flex-1 justify-center gap-6 bg-canvas px-6">
-      <Text className="text-center font-inter-bold text-2xl text-ink">
-        Lingo Learn
-      </Text>
-      <Button title="Open design system" onPress={() => router.push("/design")} />
-    </View>
-  );
+  return <Redirect href="/onboarding" />;
 }
