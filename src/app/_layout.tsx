@@ -1,5 +1,7 @@
 import "../../global.css";
 
+import { ClerkProvider, useAuth } from "@clerk/expo";
+import { tokenCache } from "@clerk/expo/token-cache";
 import {
   Inter_400Regular,
   Inter_500Medium,
@@ -12,10 +14,27 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
-// Keep the splash screen visible while fonts load.
+const clerkKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
+if (!clerkKey) {
+  throw new Error("Add EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY to your .env file");
+}
+
+const publishableKey: string = clerkKey;
+
+// Keep the splash screen visible while fonts and the Clerk session load.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  return (
+    <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
+      <RootNavigator />
+    </ClerkProvider>
+  );
+}
+
+function RootNavigator() {
+  const { isLoaded, isSignedIn } = useAuth();
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -24,15 +43,30 @@ export default function RootLayout() {
     Inter_800ExtraBold,
   });
 
-  const isReady = fontsLoaded || fontError !== null;
+  // Never block the app forever: continue even if fonts failed to load.
+  const fontsReady = fontsLoaded || fontError !== null;
+  const isReady = fontsReady && isLoaded;
 
   useEffect(() => {
     if (fontError) console.warn("Failed to load fonts:", fontError);
     if (isReady) SplashScreen.hideAsync();
   }, [isReady, fontError]);
 
-  // Never block the app forever: render even if fonts failed to load.
   if (!isReady) return null;
 
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="index" />
+
+      {/* Only signed-out users can open the auth screens */}
+      <Stack.Protected guard={!isSignedIn}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+
+      {/* Only signed-in users can open these screens */}
+      <Stack.Protected guard={!!isSignedIn}>
+        <Stack.Screen name="choose-language" />
+      </Stack.Protected>
+    </Stack>
+  );
 }

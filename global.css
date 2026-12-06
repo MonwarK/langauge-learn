@@ -68,6 +68,17 @@
   @apply rounded-xl border-[1.5px] border-primary bg-primary-soft;
 }
 
+/* Language option (large card on the choose-language screen) */
+@utility language-option--lg {
+  @apply gap-4 rounded-[14px] pl-4 pr-[22px];
+}
+@utility language-option--lg-idle {
+  @apply border border-line bg-white;
+}
+@utility language-option--lg-selected {
+  @apply border-2 border-primary bg-primary-soft;
+}
+
 /* Prompt card: soft blue exercise card */
 @utility prompt-card {
   @apply rounded-2xl bg-primary-soft p-5;
@@ -110,6 +121,17 @@
 }
 @utility auth__link-label {
   @apply font-inter-semibold text-[15px] text-primary;
+}
+@utility auth__subtitle {
+  @apply mt-3 font-inter text-[15px] leading-[22px] text-muted;
+}
+@utility auth__error {
+  @apply mt-4 text-center font-inter text-[13px] text-danger;
+}
+
+/* Text field */
+@utility text-field__error {
+  @apply font-inter text-xs text-danger;
 }
 
 /* Typography */

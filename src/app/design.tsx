@@ -108,14 +108,14 @@ export default function DesignScreen() {
               <LanguageOption
                 flag="🇪🇸"
                 name="Spanish"
-                speakers="500M+ speakers"
+                subtitle="500M+ speakers"
                 selected={language === "first"}
                 onPress={() => setLanguage("first")}
               />
               <LanguageOption
                 flag="🇪🇸"
                 name="Spanish"
-                speakers="500M+ speakers"
+                subtitle="500M+ speakers"
                 selected={language === "second"}
                 onPress={() => setLanguage("second")}
               />

@@ -7,16 +7,25 @@ type TextFieldProps = TextInputProps & {
   label: string;
   /** md = 48px input + 12px semibold label, lg = 52px input + 13px bold label */
   size?: "md" | "lg";
+  /** Shown under the input with a red border when set. */
+  error?: string;
 };
 
 export function TextField({
   label,
   size = "md",
+  error,
   onFocus,
   onBlur,
   ...inputProps
 }: TextFieldProps) {
   const [isFocused, setIsFocused] = useState(false);
+
+  const borderClass = error
+    ? "border-danger"
+    : isFocused
+      ? "border-primary"
+      : "border-line";
 
   return (
     <View className="gap-2">
@@ -33,9 +42,10 @@ export function TextField({
         }}
         className={`rounded-xl border bg-white px-4 font-inter text-sm text-ink ${
           size === "lg" ? "h-[52px]" : "h-12"
-        } ${isFocused ? "border-primary" : "border-line"}`}
+        } ${borderClass}`}
         {...inputProps}
       />
+      {error ? <Text className="text-field__error">{error}</Text> : null}
     </View>
   );
 }

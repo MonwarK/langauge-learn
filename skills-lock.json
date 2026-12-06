@@ -1,5 +1,19 @@
 {
   "skills": {
+    "clerk-expo": {
+      "commit": "9ba9d98bccce7ad4729e144dd6ca79274eb7db13",
+      "computedHash": "0156e300a21f2bfff467585209188aea3ec74904350994d1f3ac0b701e806885",
+      "skillPath": "skills/clerk-expo/SKILL.md",
+      "source": "clerk/skills",
+      "sourceType": "github"
+    },
+    "clerk-webhooks": {
+      "commit": "9ba9d98bccce7ad4729e144dd6ca79274eb7db13",
+      "computedHash": "b50cef6155462607f633da76c99f761a80eeae52819c6ba0b4ce0293561f165f",
+      "skillPath": "skills/clerk-webhooks/SKILL.md",
+      "source": "clerk/skills",
+      "sourceType": "github"
+    },
     "eas-update-insights": {
       "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
       "computedHash": "5ac8bd82f12753309f75c231e743f89ecd9e6e2e6af1b552b7d9ce5d56edc205",

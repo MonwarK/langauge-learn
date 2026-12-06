@@ -1,7 +1,10 @@
+import { useAuth } from "@clerk/expo";
 import { Redirect } from "expo-router";
 
-// App entry: send new users to onboarding.
-// Later this will check Clerk auth and route signed-in users to the tabs.
+// App entry: signed-in users pick a language, everyone else sees onboarding.
+// The root layout waits for Clerk to load, so isSignedIn is known here.
 export default function Index() {
-  return <Redirect href="/onboarding" />;
+  const { isSignedIn } = useAuth();
+
+  return <Redirect href={isSignedIn ? "/choose-language" : "/onboarding"} />;
 }
