@@ -1,6 +1,6 @@
 import { Pressable, Text, View } from "react-native";
 
-import { RadioIndicator } from "./RadioIndicator";
+import { RadioIndicator } from "@/components/ui/RadioIndicator";
 
 type LanguageOptionProps = {
   flag: string;

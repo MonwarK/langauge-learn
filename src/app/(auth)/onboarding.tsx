@@ -11,8 +11,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Button } from "@/components/Button";
-import { PageDots } from "@/components/PageDots";
+import { Button } from "@/components/ui/Button";
+import { PageDots } from "@/components/ui/PageDots";
 import { colors } from "@/constants/colors";
 import { images } from "@/constants/images";
 

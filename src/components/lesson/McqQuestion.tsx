@@ -2,8 +2,8 @@ import { View } from "react-native";
 
 import type { McqQuestion as McqQuestionData } from "@/types/lesson";
 
-import { AnswerOption } from "./AnswerOption";
-import { ListeningPrompt } from "./ListeningPrompt";
+import { AnswerOption } from "@/components/lesson/AnswerOption";
+import { ListeningPrompt } from "@/components/lesson/ListeningPrompt";
 
 type McqQuestionProps = {
   question: McqQuestionData;

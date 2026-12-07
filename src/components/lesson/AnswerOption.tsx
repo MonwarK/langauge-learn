@@ -1,6 +1,6 @@
 import { Pressable, Text } from "react-native";
 
-import { RadioIndicator } from "./RadioIndicator";
+import { RadioIndicator } from "@/components/ui/RadioIndicator";
 
 type AnswerOptionProps = {
   letter: string;

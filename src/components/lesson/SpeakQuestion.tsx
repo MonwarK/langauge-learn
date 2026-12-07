@@ -3,8 +3,8 @@ import { Text, View } from "react-native";
 
 import type { SpeakQuestion as SpeakQuestionData } from "@/types/lesson";
 
-import { MicButton } from "./MicButton";
-import { SpeakingPrompt } from "./SpeakingPrompt";
+import { MicButton } from "@/components/lesson/MicButton";
+import { SpeakingPrompt } from "@/components/lesson/SpeakingPrompt";
 
 type SpeakQuestionProps = {
   question: SpeakQuestionData;

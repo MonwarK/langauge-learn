@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Button } from "@/components/Button";
-import { FillBlankQuestion } from "@/components/FillBlankQuestion";
-import { LessonProgressHeader } from "@/components/LessonProgressHeader";
-import { McqQuestion } from "@/components/McqQuestion";
-import { SpeakQuestion } from "@/components/SpeakQuestion";
+import { Button } from "@/components/ui/Button";
+import { FillBlankQuestion } from "@/components/lesson/FillBlankQuestion";
+import { LessonProgressHeader } from "@/components/lesson/LessonProgressHeader";
+import { McqQuestion } from "@/components/lesson/McqQuestion";
+import { SpeakQuestion } from "@/components/lesson/SpeakQuestion";
 import { colors } from "@/constants/colors";
 import { routes } from "@/constants/routes";
 import { lessonQuestions } from "@/data/lessons";

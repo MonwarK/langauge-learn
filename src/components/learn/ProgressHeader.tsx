@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
 
-import { ProgressBar } from "@/components/ProgressBar";
+import { ProgressBar } from "@/components/ui/ProgressBar";
 
 type ProgressHeaderProps = {
   overline: string;

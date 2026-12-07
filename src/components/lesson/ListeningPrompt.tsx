@@ -3,7 +3,7 @@ import { Pressable, Text, View } from "react-native";
 
 import { colors } from "@/constants/colors";
 
-import { SpeakerIcon } from "./SpeakerIcon";
+import { SpeakerIcon } from "@/components/ui/SpeakerIcon";
 
 type ListeningPromptProps = {
   phrase: string;

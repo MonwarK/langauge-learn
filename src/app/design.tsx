@@ -3,22 +3,22 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { colors } from "@/constants/colors";
-import { AnswerOption } from "@/components/AnswerOption";
-import { BottomTabBar, TabName } from "@/components/BottomTabBar";
-import { Button } from "@/components/Button";
-import { GoogleButton } from "@/components/GoogleButton";
-import { LanguageOption } from "@/components/LanguageOption";
-import { LessonProgressHeader } from "@/components/LessonProgressHeader";
-import { LessonRow } from "@/components/LessonRow";
-import { ListeningPrompt } from "@/components/ListeningPrompt";
-import { MicButton } from "@/components/MicButton";
-import { ModuleRow } from "@/components/ModuleRow";
-import { ResumeLessonCard } from "@/components/ResumeLessonCard";
-import { SpeakingPrompt } from "@/components/SpeakingPrompt";
-import { StreakCard } from "@/components/StreakCard";
-import { TextField } from "@/components/TextField";
-import { WeeklyChallengeCard } from "@/components/WeeklyChallengeCard";
-import { WordChip } from "@/components/WordChip";
+import { AnswerOption } from "@/components/lesson/AnswerOption";
+import { BottomTabBar, TabName } from "@/components/ui/BottomTabBar";
+import { Button } from "@/components/ui/Button";
+import { GoogleButton } from "@/components/auth/GoogleButton";
+import { LanguageOption } from "@/components/onboarding/LanguageOption";
+import { LessonProgressHeader } from "@/components/lesson/LessonProgressHeader";
+import { LessonRow } from "@/components/learn/LessonRow";
+import { ListeningPrompt } from "@/components/lesson/ListeningPrompt";
+import { MicButton } from "@/components/lesson/MicButton";
+import { ModuleRow } from "@/components/learn/ModuleRow";
+import { ResumeLessonCard } from "@/components/learn/ResumeLessonCard";
+import { SpeakingPrompt } from "@/components/lesson/SpeakingPrompt";
+import { StreakCard } from "@/components/learn/StreakCard";
+import { TextField } from "@/components/ui/TextField";
+import { WeeklyChallengeCard } from "@/components/learn/WeeklyChallengeCard";
+import { WordChip } from "@/components/lesson/WordChip";
 
 // Page-only layout helpers (not reused elsewhere, so they live here).
 function Section({

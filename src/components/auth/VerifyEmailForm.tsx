@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
-import { Button } from "./Button";
-import { TextField } from "./TextField";
+import { Button } from "@/components/ui/Button";
+import { TextField } from "@/components/ui/TextField";
 
 type VerifyEmailFormProps = {
   email: string;

@@ -6,9 +6,9 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { BackButton } from "@/components/BackButton";
-import { Button } from "@/components/Button";
-import { LanguageOption } from "@/components/LanguageOption";
+import { BackButton } from "@/components/ui/BackButton";
+import { Button } from "@/components/ui/Button";
+import { LanguageOption } from "@/components/onboarding/LanguageOption";
 import { colors } from "@/constants/colors";
 import { routes } from "@/constants/routes";
 import { languages } from "@/data/languages";

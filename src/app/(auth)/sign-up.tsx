@@ -14,10 +14,10 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Button } from "@/components/Button";
-import { GoogleButton } from "@/components/GoogleButton";
-import { TextField } from "@/components/TextField";
-import { VerifyEmailForm } from "@/components/VerifyEmailForm";
+import { Button } from "@/components/ui/Button";
+import { GoogleButton } from "@/components/auth/GoogleButton";
+import { TextField } from "@/components/ui/TextField";
+import { VerifyEmailForm } from "@/components/auth/VerifyEmailForm";
 import { colors } from "@/constants/colors";
 import { useGoogleAuth } from "@/hooks/useGoogleAuth";
 

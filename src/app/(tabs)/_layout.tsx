@@ -2,7 +2,7 @@ import { Tabs } from "expo-router/js-tabs";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { BottomTabBar, TabName } from "@/components/BottomTabBar";
+import { BottomTabBar, TabName } from "@/components/ui/BottomTabBar";
 
 // Each tab file name matches a TabName ("learn", "friends", "league", "you"),
 // so the custom BottomTabBar can drive navigation directly.

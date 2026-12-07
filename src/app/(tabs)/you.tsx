@@ -3,7 +3,7 @@ import { StatusBar } from "expo-status-bar";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/Button";
 import { colors } from "@/constants/colors";
 
 // Profile tab. For now it only lets the user sign out.

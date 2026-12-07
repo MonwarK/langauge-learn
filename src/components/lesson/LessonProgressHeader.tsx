@@ -3,7 +3,7 @@ import { Pressable, Text, View } from "react-native";
 
 import { colors } from "@/constants/colors";
 
-import { ProgressBar } from "./ProgressBar";
+import { ProgressBar } from "@/components/ui/ProgressBar";
 
 // md = design system header, lg = lesson screen header.
 const sizes = {

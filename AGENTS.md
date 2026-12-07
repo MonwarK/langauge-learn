@@ -97,6 +97,11 @@ src/
     (tabs)/
     lesson/
   components/
+    ui/          # generic building blocks (Button, TextField, ProgressBar...)
+    auth/        # sign-in / sign-up pieces
+    onboarding/  # onboarding + language selection
+    learn/       # learn tab home + modules screens
+    lesson/      # lesson player and question types
   constants/
   data/
   hooks/

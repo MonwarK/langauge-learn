@@ -4,9 +4,9 @@ import { StatusBar } from "expo-status-bar";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { ModuleRow } from "@/components/ModuleRow";
-import { ResumeLessonCard } from "@/components/ResumeLessonCard";
-import { StreakCard } from "@/components/StreakCard";
+import { ModuleRow } from "@/components/learn/ModuleRow";
+import { ResumeLessonCard } from "@/components/learn/ResumeLessonCard";
+import { StreakCard } from "@/components/learn/StreakCard";
 import { colors } from "@/constants/colors";
 import { routes } from "@/constants/routes";
 import { languages } from "@/data/languages";

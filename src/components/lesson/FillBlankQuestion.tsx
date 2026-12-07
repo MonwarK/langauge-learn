@@ -2,8 +2,8 @@ import { Pressable, Text, View } from "react-native";
 
 import type { FillBlankQuestion as FillBlankQuestionData } from "@/types/lesson";
 
-import { ListeningPrompt } from "./ListeningPrompt";
-import { WordChip } from "./WordChip";
+import { ListeningPrompt } from "@/components/lesson/ListeningPrompt";
+import { WordChip } from "@/components/lesson/WordChip";
 
 type FillBlankQuestionProps = {
   question: FillBlankQuestionData;

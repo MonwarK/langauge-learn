@@ -3,9 +3,9 @@ import { StatusBar } from "expo-status-bar";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { BackButton } from "@/components/BackButton";
-import { LessonRow, LessonStatus } from "@/components/LessonRow";
-import { ProgressHeader } from "@/components/ProgressHeader";
+import { BackButton } from "@/components/ui/BackButton";
+import { LessonRow, LessonStatus } from "@/components/learn/LessonRow";
+import { ProgressHeader } from "@/components/learn/ProgressHeader";
 import { colors } from "@/constants/colors";
 import { routes } from "@/constants/routes";
 import { activeModuleId, modules } from "@/data/modules";
