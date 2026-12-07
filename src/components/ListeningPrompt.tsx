@@ -6,9 +6,9 @@ import { colors } from "@/constants/colors";
 
 // Sharp-cornered speaker from the lesson screen design (Lucide's Volume2 is
 // rounder). Drawn slightly right of center in its 24px box, as in the design.
-function SpeakerIcon() {
+function SpeakerIcon({ size = 24 }: { size?: number }) {
   return (
-    <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
         d="M4 9h4.5L13 4.5v15L8.5 15H4Z"
         stroke={colors.primary}
@@ -27,9 +27,13 @@ function SpeakerIcon() {
 
 type ListeningPromptProps = {
   phrase: string;
-  hint: string;
-  /** md = design system card, lg = lesson screen card */
-  size?: "md" | "lg";
+  /** Not shown on the sm card. */
+  hint?: string;
+  /**
+   * sm = fill-in-the-blank card (speaker + phrase only),
+   * md = design system card, lg = multiple choice card
+   */
+  size?: "sm" | "md" | "lg";
   onPlay?: () => void;
 };
 
@@ -39,6 +43,25 @@ export function ListeningPrompt({
   size = "md",
   onPlay,
 }: ListeningPromptProps) {
+  if (size === "sm") {
+    return (
+      <View className="prompt-card--sm flex-row items-center gap-[18px]">
+        <Pressable
+          onPress={onPlay}
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel={`Play “${phrase}”`}
+          className="active:opacity-60"
+        >
+          <SpeakerIcon size={25} />
+        </Pressable>
+        <Text className="flex-1 font-inter-semibold text-[22px] leading-[27px] text-ink">
+          {phrase}
+        </Text>
+      </View>
+    );
+  }
+
   if (size === "lg") {
     return (
       <View className="prompt-card--lg flex-row items-center gap-[17px]">

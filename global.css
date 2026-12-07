@@ -103,6 +103,32 @@
   @apply rounded-3xl bg-primary-soft px-[17px] py-[27px];
 }
 
+/* Small prompt card (fill in the blank): speaker + phrase, no tile */
+@utility prompt-card--sm {
+  @apply rounded-[20px] bg-primary-soft px-5 py-[23px];
+}
+
+/* Fill in the blank: sentence words and the blank slot */
+/* mt-2 drops the words 4px below the slot's center, as in the design */
+@utility fill-blank__word {
+  @apply mt-2 font-inter-bold text-[30px] text-ink;
+}
+@utility fill-blank__slot {
+  @apply h-[57px] min-w-[103px] items-center justify-center rounded-xl border border-primary bg-primary-soft px-4 active:opacity-70;
+}
+
+/* Word chip (large, word bank on the lesson screen) */
+@utility word-chip--lg {
+  @apply h-[54px] min-w-[100px] items-center justify-center rounded-xl border border-line px-4;
+}
+@utility word-chip--lg-idle {
+  @apply bg-white active:opacity-70;
+}
+/* Already placed in the blank: greyed-out placeholder */
+@utility word-chip--lg-chosen {
+  @apply bg-line;
+}
+
 /* Answer option (large, lesson screen) */
 @utility answer-option--lg {
   @apply h-16 flex-row items-center gap-[18px] rounded-2xl active:opacity-70;

@@ -3,10 +3,42 @@ import { Pressable, Text } from "react-native";
 type WordChipProps = {
   word: string;
   chosen?: boolean;
+  /**
+   * md = design system chip (chosen = blue).
+   * lg = lesson word bank chip (chosen = greyed out, the word is in the blank).
+   */
+  size?: "md" | "lg";
   onPress?: () => void;
 };
 
-export function WordChip({ word, chosen = false, onPress }: WordChipProps) {
+export function WordChip({
+  word,
+  chosen = false,
+  size = "md",
+  onPress,
+}: WordChipProps) {
+  if (size === "lg") {
+    return (
+      <Pressable
+        onPress={onPress}
+        disabled={chosen}
+        accessibilityRole="button"
+        accessibilityState={{ disabled: chosen }}
+        className={`word-chip--lg ${
+          chosen ? "word-chip--lg-chosen" : "word-chip--lg-idle"
+        }`}
+      >
+        <Text
+          className={`font-inter-medium text-[17px] ${
+            chosen ? "text-locked-icon" : "text-ink"
+          }`}
+        >
+          {word}
+        </Text>
+      </Pressable>
+    );
+  }
+
   return (
     <Pressable
       onPress={onPress}

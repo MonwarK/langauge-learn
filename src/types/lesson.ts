@@ -17,5 +17,19 @@ export type McqQuestion = BaseQuestion & {
   correctIndex: number;
 };
 
-// Fill in the blank and tap to speak get added here as new types.
-export type Question = McqQuestion;
+// Fill in the blank: tap a word from the bank to complete the sentence
+// `before ___ after`.
+export type FillBlankQuestion = BaseQuestion & {
+  type: "fill-blank";
+  /** Translation shown on the card, e.g. "I am Alex." */
+  phrase: string;
+  before: string;
+  after: string;
+  /** Word bank */
+  words: string[];
+  /** Index into `words` */
+  correctIndex: number;
+};
+
+// Tap to speak gets added here next.
+export type Question = McqQuestion | FillBlankQuestion;

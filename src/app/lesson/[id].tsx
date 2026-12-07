@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button } from "@/components/Button";
+import { FillBlankQuestion } from "@/components/FillBlankQuestion";
 import { LessonProgressHeader } from "@/components/LessonProgressHeader";
 import { McqQuestion } from "@/components/McqQuestion";
 import { colors } from "@/constants/colors";
@@ -25,6 +26,7 @@ export default function LessonScreen() {
   const { questionIndex, hearts, resetLesson, nextQuestion, loseHeart } =
     useLessonStore();
   // The picked answer only matters for the current question, so it's local.
+  // It's an index: the option (multiple choice) or the bank word (fill in the blank).
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   // Reset when leaving, so the next lesson starts fresh.
@@ -71,6 +73,13 @@ export default function LessonScreen() {
           <View className="mt-[30px]">
             {question.type === "mcq" && (
               <McqQuestion
+                question={question}
+                selectedIndex={selectedIndex}
+                onSelect={setSelectedIndex}
+              />
+            )}
+            {question.type === "fill-blank" && (
+              <FillBlankQuestion
                 question={question}
                 selectedIndex={selectedIndex}
                 onSelect={setSelectedIndex}
