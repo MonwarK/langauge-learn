@@ -37,6 +37,7 @@
 
   /* Feedback */
   --color-danger: #e5484d;
+  --color-danger-soft: #fdecec;
 
   /* Inter (loaded with @expo-google-fonts/inter in app/_layout.tsx) */
   --font-sans: "Inter_400Regular";
@@ -148,6 +149,31 @@
 /* 2px border: padding drops by 1px so the content doesn't move */
 @utility answer-option--lg-selected {
   @apply border-2 border-primary bg-primary-soft pl-[15px] pr-[22px];
+}
+
+/* Answer feedback: banner after "Check answer" on the lesson screen */
+@utility answer-feedback {
+  @apply mb-3 flex-row items-center gap-3.5 rounded-2xl px-4 py-3.5;
+}
+@utility answer-feedback--correct {
+  @apply bg-accent-soft;
+}
+@utility answer-feedback--wrong {
+  @apply bg-danger-soft;
+}
+@utility answer-feedback__badge--wrong {
+  @apply bg-danger;
+}
+
+/* Question help: round "?" button next to the title, and its tip bubble */
+@utility question-help__button {
+  @apply mt-1 size-9 items-center justify-center rounded-full bg-primary-soft active:opacity-70;
+}
+@utility question-help__button--open {
+  @apply bg-primary;
+}
+@utility question-help__tip {
+  @apply mt-4 flex-row items-start gap-3 rounded-2xl bg-accent-soft px-4 py-3.5;
 }
 
 /* Hero card: solid blue promo card (resume lesson, weekly challenge) */

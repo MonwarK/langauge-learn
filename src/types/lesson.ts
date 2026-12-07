@@ -5,6 +5,8 @@ type BaseQuestion = {
   title: string;
   /** Line under the heading, e.g. "Which phrase means “Good morning”?" */
   instruction: string;
+  /** Mini lesson behind the help button: how to work out the answer. */
+  help?: string;
 };
 
 // Multiple choice: pick the translation of the phrase on the card.

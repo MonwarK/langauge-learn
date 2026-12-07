@@ -14,11 +14,12 @@ import {
   totalFriends,
   weeklyChallenge,
 } from "@/data/friends";
-import { languages } from "@/data/languages";
+import { useLearnStore } from "@/store/learnStore";
 import type { LanguageId } from "@/types/language";
 
 // Friends tab: weekly challenge, friends list and their recent activity.
 export default function Friends() {
+  const languages = useLearnStore((state) => state.languages);
   const getLanguageName = (languageId: LanguageId) =>
     languages.find((language) => language.id === languageId)?.name ?? "";
 

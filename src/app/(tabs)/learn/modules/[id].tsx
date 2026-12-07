@@ -1,5 +1,6 @@
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -8,20 +9,31 @@ import { LessonRow, LessonStatus } from "@/components/learn/LessonRow";
 import { ProgressHeader } from "@/components/learn/ProgressHeader";
 import { colors } from "@/constants/colors";
 import { routes } from "@/constants/routes";
-import { activeModuleId, modules } from "@/data/modules";
+import { useLearningPath } from "@/hooks/useLearningPath";
+import { ensureModuleQuestions } from "@/lib/questions";
 
 // Module screen: the lessons inside one module.
 export default function ModuleScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { modules, completedIds, currentLesson } = useLearningPath();
   const module = modules.find((item) => item.id === id);
+
+  // Start generating this module's questions in the background, so they're
+  // usually ready by the time a lesson is opened.
+  useEffect(() => {
+    if (!id) return;
+    ensureModuleQuestions(id).catch((error) =>
+      console.warn("Failed to generate questions:", error),
+    );
+  }, [id]);
 
   if (!module) return <Redirect href={routes.learn} />;
 
-  const isActiveModule = module.id === activeModuleId;
-
-  const getStatus = (index: number): LessonStatus => {
-    if (index < module.completedLessons) return "completed";
-    if (isActiveModule && index === module.completedLessons) return "current";
+  // Finished lessons can be replayed; of the unfinished ones, only the
+  // first in the whole path can be started.
+  const getStatus = (lessonId: string): LessonStatus => {
+    if (completedIds.has(lessonId)) return "completed";
+    if (currentLesson?.lesson.id === lessonId) return "current";
     return "locked";
   };
 
@@ -36,7 +48,7 @@ export default function ModuleScreen() {
 
         <View className="mt-[26px]">
           <ProgressHeader
-            overline={`Module ${module.number}`}
+            overline={`Module ${String(module.position).padStart(2, "0")}`}
             title={module.title}
             subtitle={module.tagline}
             completedLessons={module.completedLessons}
@@ -52,9 +64,10 @@ export default function ModuleScreen() {
               number={String(index + 1).padStart(2, "0")}
               title={lesson.title}
               subtitle={lesson.subtitle}
-              status={getStatus(index)}
+              status={getStatus(lesson.id)}
+              // The current lesson and finished ones (to replay) can be opened.
               onPress={
-                getStatus(index) === "current"
+                getStatus(lesson.id) !== "locked"
                   ? () =>
                       router.push({
                         pathname: "/lesson/[id]",

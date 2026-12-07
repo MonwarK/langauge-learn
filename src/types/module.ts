@@ -1,19 +1,8 @@
-export type Lesson = {
-  id: string;
-  title: string;
-  subtitle: string;
-};
+import type { Tables } from "@/types/database";
 
-export type LearningModule = {
-  id: string;
-  /** Display number, e.g. "01" */
-  number: string;
-  title: string;
-  /** Short summary shown on the module card. */
-  description: string;
-  /** One-liner shown under the title on the module screen. */
-  tagline: string;
+export type Lesson = Tables<"lessons">;
+
+// A module with its lessons, as loaded by `select("*, lessons(*)")`.
+export type LearningModule = Tables<"modules"> & {
   lessons: Lesson[];
-  /** Mock progress for now — will come from the progress store later. */
-  completedLessons: number;
 };

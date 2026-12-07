@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { ArrowRight } from "lucide-react-native";
 import { useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BackButton } from "@/components/ui/BackButton";
@@ -11,22 +11,27 @@ import { Button } from "@/components/ui/Button";
 import { LanguageOption } from "@/components/onboarding/LanguageOption";
 import { colors } from "@/constants/colors";
 import { routes } from "@/constants/routes";
-import { languages } from "@/data/languages";
-import { useLanguageStore } from "@/store/languageStore";
+import { useLearnStore } from "@/store/learnStore";
+import { useProfileStore } from "@/store/profileStore";
 import type { LanguageId } from "@/types/language";
 
 // Only reachable when signed in (see the Stack.Protected guard in app/_layout.tsx).
 export default function ChooseLanguage() {
   const { signOut } = useAuth();
-  const savedLanguageId = useLanguageStore((state) => state.selectedLanguageId);
-  const setLanguage = useLanguageStore((state) => state.setLanguage);
+  const languages = useLearnStore((state) => state.languages);
+  const savedLanguageId = useProfileStore(
+    (state) => state.profile?.current_language_id,
+  );
+  const setLanguage = useProfileStore((state) => state.setLanguage);
   // Start on the saved language when changing it from the home screen.
   const [selectedId, setSelectedId] = useState<LanguageId>(
     savedLanguageId ?? "es",
   );
+  const [isSaving, setIsSaving] = useState(false);
 
-  const selectedLanguage =
-    languages.find((language) => language.id === selectedId) ?? languages[0];
+  const selectedLanguage = languages.find(
+    (language) => language.id === selectedId,
+  );
 
   const handleBack = () => {
     // Right after signing in there is nothing to go back to,
@@ -35,8 +40,17 @@ export default function ChooseLanguage() {
     else signOut();
   };
 
-  const handleContinue = () => {
-    setLanguage(selectedId);
+  const handleContinue = async () => {
+    setIsSaving(true);
+    try {
+      await setLanguage(selectedId);
+    } catch (error) {
+      console.warn("Failed to save language:", error);
+      Alert.alert("Couldn’t save your language", "Please try again.");
+      return;
+    } finally {
+      setIsSaving(false);
+    }
 
     // Opened from the home screen's flag button: just go back.
     // Opened right after signing in: replace this screen with home.
@@ -79,8 +93,9 @@ export default function ChooseLanguage() {
 
         <View className="mt-auto pt-8">
           <Button
-            title={`Let’s learn ${selectedLanguage.name}`}
+            title={`Let’s learn ${selectedLanguage?.name ?? ""}`}
             size="lg"
+            disabled={!selectedLanguage || isSaving}
             onPress={handleContinue}
             icon={
               <View className="ml-1">

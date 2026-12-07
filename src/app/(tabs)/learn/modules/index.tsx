@@ -7,17 +7,18 @@ import { BackButton } from "@/components/ui/BackButton";
 import { ModuleRow } from "@/components/learn/ModuleRow";
 import { ProgressHeader } from "@/components/learn/ProgressHeader";
 import { colors } from "@/constants/colors";
-import { languages } from "@/data/languages";
-import { modules } from "@/data/modules";
-import { useLanguageStore } from "@/store/languageStore";
+import { useLearningPath } from "@/hooks/useLearningPath";
+import { useLearnStore } from "@/store/learnStore";
+import { useProfileStore } from "@/store/profileStore";
 
 // All modules: the full learning path ("View all" on the home screen).
 export default function AllModulesScreen() {
-  const selectedLanguageId = useLanguageStore(
-    (state) => state.selectedLanguageId,
+  const languageId = useProfileStore(
+    (state) => state.profile?.current_language_id,
   );
-  const language =
-    languages.find((item) => item.id === selectedLanguageId) ?? languages[0];
+  const languages = useLearnStore((state) => state.languages);
+  const { modules } = useLearningPath();
+  const language = languages.find((item) => item.id === languageId);
 
   const completedLessons = modules.reduce(
     (sum, module) => sum + module.completedLessons,
@@ -39,7 +40,7 @@ export default function AllModulesScreen() {
 
         <View className="mt-[26px]">
           <ProgressHeader
-            overline={language.name}
+            overline={language?.name ?? ""}
             title="Your learning path"
             subtitle="Every module, one step at a time."
             completedLessons={completedLessons}
@@ -52,7 +53,7 @@ export default function AllModulesScreen() {
             <ModuleRow
               key={module.id}
               size="lg"
-              number={module.number}
+              number={String(module.position).padStart(2, "0")}
               title={module.title}
               description={module.description}
               completedLessons={module.completedLessons}

@@ -1,6 +1,6 @@
 import "../../global.css";
 
-import { ClerkProvider, useAuth } from "@clerk/expo";
+import { ClerkProvider, useAuth, useUser } from "@clerk/expo";
 import { tokenCache } from "@clerk/expo/token-cache";
 import {
   Inter_400Regular,
@@ -14,7 +14,8 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
-import { useLanguageStore } from "@/store/languageStore";
+import { useLearnStore } from "@/store/learnStore";
+import { useProfileStore } from "@/store/profileStore";
 
 const clerkKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
 
@@ -25,7 +26,7 @@ if (!clerkKey) {
 const publishableKey: string = clerkKey;
 
 // Keep the splash screen visible while fonts, the Clerk session
-// and the saved language load.
+// and the language list load.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -38,7 +39,12 @@ export default function RootLayout() {
 
 function RootNavigator() {
   const { isLoaded, isSignedIn } = useAuth();
-  const languageLoaded = useLanguageStore((state) => state.hasHydrated);
+  const { user } = useUser();
+  const languagesLoaded = useLearnStore((state) => state.languagesLoaded);
+  const loadLanguages = useLearnStore((state) => state.loadLanguages);
+  const clearLearningPath = useLearnStore((state) => state.clearLearningPath);
+  const loadProfile = useProfileStore((state) => state.loadProfile);
+  const clearProfile = useProfileStore((state) => state.clearProfile);
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -49,7 +55,21 @@ function RootNavigator() {
 
   // Never block the app forever: continue even if fonts failed to load.
   const fontsReady = fontsLoaded || fontError !== null;
-  const isReady = fontsReady && isLoaded && languageLoaded;
+  const isReady = fontsReady && isLoaded && languagesLoaded;
+
+  useEffect(() => {
+    loadLanguages();
+  }, [loadLanguages]);
+
+  // Signed in: load (or create) the Supabase profile. Signed out: forget it.
+  useEffect(() => {
+    if (user) {
+      loadProfile(user);
+    } else {
+      clearProfile();
+      clearLearningPath();
+    }
+  }, [user, loadProfile, clearProfile, clearLearningPath]);
 
   useEffect(() => {
     if (fontError) console.warn("Failed to load fonts:", fontError);

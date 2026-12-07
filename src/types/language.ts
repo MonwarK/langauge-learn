@@ -1,10 +1,6 @@
-export type LanguageId = "es" | "fr" | "ja" | "it" | "de";
+import type { Tables } from "@/types/database";
 
-export type Language = {
-  id: LanguageId;
-  name: string;
-  flag: string;
-  tagline: string;
-  /** "Hello" in this language, shown on the home screen greeting. */
-  greeting: string;
-};
+// A row from the `languages` table, e.g. { id: "es", name: "Spanish", ... }
+export type Language = Tables<"languages">;
+
+export type LanguageId = Language["id"];

@@ -1,13 +1,26 @@
 import { Tabs } from "expo-router/js-tabs";
+import { useEffect } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { BottomTabBar, TabName } from "@/components/ui/BottomTabBar";
+import { useLearnStore } from "@/store/learnStore";
+import { useProfileStore } from "@/store/profileStore";
 
 // Each tab file name matches a TabName ("learn", "friends", "league", "you"),
 // so the custom BottomTabBar can drive navigation directly.
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
+  const userId = useProfileStore((state) => state.profile?.id);
+  const languageId = useProfileStore(
+    (state) => state.profile?.current_language_id,
+  );
+  const loadLearningPath = useLearnStore((state) => state.loadLearningPath);
+
+  // Load modules + progress for the selected language (again when it changes).
+  useEffect(() => {
+    if (userId && languageId) loadLearningPath(languageId, userId);
+  }, [userId, languageId, loadLearningPath]);
 
   return (
     <Tabs
