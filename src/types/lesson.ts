@@ -31,5 +31,12 @@ export type FillBlankQuestion = BaseQuestion & {
   correctIndex: number;
 };
 
-// Tap to speak gets added here next.
-export type Question = McqQuestion | FillBlankQuestion;
+// Tap to speak: say the phrase out loud.
+export type SpeakQuestion = BaseQuestion & {
+  type: "speak";
+  /** Phrase to say, e.g. "Mucho gusto." */
+  phrase: string;
+  translation: string;
+};
+
+export type Question = McqQuestion | FillBlankQuestion | SpeakQuestion;

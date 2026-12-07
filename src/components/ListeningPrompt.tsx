@@ -1,29 +1,9 @@
 import { Volume2 } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import Svg, { Path } from "react-native-svg";
 
 import { colors } from "@/constants/colors";
 
-// Sharp-cornered speaker from the lesson screen design (Lucide's Volume2 is
-// rounder). Drawn slightly right of center in its 24px box, as in the design.
-function SpeakerIcon({ size = 24 }: { size?: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Path
-        d="M4 9h4.5L13 4.5v15L8.5 15H4Z"
-        stroke={colors.primary}
-        strokeWidth={1.5}
-        strokeLinejoin="round"
-      />
-      <Path
-        d="M16.75 7.5a7.5 7.5 0 0 1 0 9M19.5 4.5a11 11 0 0 1 0 15"
-        stroke={colors.primary}
-        strokeWidth={1.5}
-        strokeLinecap="round"
-      />
-    </Svg>
-  );
-}
+import { SpeakerIcon } from "./SpeakerIcon";
 
 type ListeningPromptProps = {
   phrase: string;

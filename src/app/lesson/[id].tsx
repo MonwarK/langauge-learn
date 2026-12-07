@@ -8,6 +8,7 @@ import { Button } from "@/components/Button";
 import { FillBlankQuestion } from "@/components/FillBlankQuestion";
 import { LessonProgressHeader } from "@/components/LessonProgressHeader";
 import { McqQuestion } from "@/components/McqQuestion";
+import { SpeakQuestion } from "@/components/SpeakQuestion";
 import { colors } from "@/constants/colors";
 import { routes } from "@/constants/routes";
 import { lessonQuestions } from "@/data/lessons";
@@ -35,15 +36,17 @@ export default function LessonScreen() {
   const question = questions[questionIndex];
   if (!lesson || !question) return <Redirect href={routes.learn} />;
 
-  const handleCheck = () => {
-    if (selectedIndex === null) return;
-
-    if (selectedIndex !== question.correctIndex) loseHeart();
+  // TODO: show correct / wrong feedback and a lesson-complete screen.
+  const goToNextQuestion = () => {
     setSelectedIndex(null);
-
-    // TODO: show correct / wrong feedback and a lesson-complete screen.
     if (questionIndex === questions.length - 1) router.back();
     else nextQuestion();
+  };
+
+  const handleCheck = () => {
+    if (selectedIndex === null || question.type === "speak") return;
+    if (selectedIndex !== question.correctIndex) loseHeart();
+    goToNextQuestion();
   };
 
   return (
@@ -85,15 +88,32 @@ export default function LessonScreen() {
                 onSelect={setSelectedIndex}
               />
             )}
+            {question.type === "speak" && (
+              <SpeakQuestion
+                // key resets the mic state for each new speaking question
+                key={question.id}
+                question={question}
+                onDone={goToNextQuestion}
+              />
+            )}
           </View>
         </ScrollView>
 
-        <Button
-          title="Check answer"
-          size="xl"
-          disabled={selectedIndex === null}
-          onPress={handleCheck}
-        />
+        {question.type === "speak" ? (
+          <Button
+            title="I can’t speak right now"
+            variant="secondary"
+            size="xl"
+            onPress={goToNextQuestion}
+          />
+        ) : (
+          <Button
+            title="Check answer"
+            size="xl"
+            disabled={selectedIndex === null}
+            onPress={handleCheck}
+          />
+        )}
       </View>
     </SafeAreaView>
   );
