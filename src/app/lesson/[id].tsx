@@ -1,0 +1,101 @@
+import { Redirect, router, useLocalSearchParams } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { useEffect, useState } from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { Button } from "@/components/Button";
+import { LessonProgressHeader } from "@/components/LessonProgressHeader";
+import { McqQuestion } from "@/components/McqQuestion";
+import { colors } from "@/constants/colors";
+import { routes } from "@/constants/routes";
+import { lessonQuestions } from "@/data/lessons";
+import { modules } from "@/data/modules";
+import { useLessonStore } from "@/store/lessonStore";
+
+// Lesson screen: the header (progress + hearts) and the "Check answer"
+// button stay put; only the question in the middle changes.
+export default function LessonScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const lesson = modules
+    .flatMap((module) => module.lessons)
+    .find((item) => item.id === id);
+  const questions = lessonQuestions[id] ?? [];
+
+  const { questionIndex, hearts, resetLesson, nextQuestion, loseHeart } =
+    useLessonStore();
+  // The picked answer only matters for the current question, so it's local.
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  // Reset when leaving, so the next lesson starts fresh.
+  useEffect(() => resetLesson, [resetLesson]);
+
+  const question = questions[questionIndex];
+  if (!lesson || !question) return <Redirect href={routes.learn} />;
+
+  const handleCheck = () => {
+    if (selectedIndex === null) return;
+
+    if (selectedIndex !== question.correctIndex) loseHeart();
+    setSelectedIndex(null);
+
+    // TODO: show correct / wrong feedback and a lesson-complete screen.
+    if (questionIndex === questions.length - 1) router.back();
+    else nextQuestion();
+  };
+
+  return (
+    <SafeAreaView style={styles.safeArea} edges={["top", "bottom"]}>
+      <StatusBar style="dark" />
+      <View className="flex-1 px-6 pb-[18px] pt-3">
+        <LessonProgressHeader
+          size="lg"
+          current={questionIndex + 1}
+          total={questions.length}
+          hearts={hearts}
+          lessonTitle={lesson.title}
+          onClose={() => router.back()}
+        />
+
+        <ScrollView
+          style={styles.questionArea}
+          showsVerticalScrollIndicator={false}
+        >
+          <Text className="mt-12 font-inter-bold text-[29px] leading-9 text-ink">
+            {question.title}
+          </Text>
+          <Text className="mt-3.5 font-inter text-[15px] leading-5 text-muted">
+            {question.instruction}
+          </Text>
+
+          <View className="mt-[30px]">
+            {question.type === "mcq" && (
+              <McqQuestion
+                question={question}
+                selectedIndex={selectedIndex}
+                onSelect={setSelectedIndex}
+              />
+            )}
+          </View>
+        </ScrollView>
+
+        <Button
+          title="Check answer"
+          size="xl"
+          disabled={selectedIndex === null}
+          onPress={handleCheck}
+        />
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: colors.canvas,
+  },
+  questionArea: {
+    flex: 1,
+  },
+});

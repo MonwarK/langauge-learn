@@ -71,6 +71,8 @@ function RootNavigator() {
       <Stack.Protected guard={!!isSignedIn}>
         <Stack.Screen name="choose-language" />
         <Stack.Screen name="(tabs)" />
+        {/* Outside the tabs, so the lesson is full screen (no tab bar) */}
+        <Stack.Screen name="lesson/[id]" />
       </Stack.Protected>
     </Stack>
   );

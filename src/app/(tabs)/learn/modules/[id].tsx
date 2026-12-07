@@ -1,4 +1,4 @@
-import { Redirect, useLocalSearchParams } from "expo-router";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -53,7 +53,15 @@ export default function ModuleScreen() {
               title={lesson.title}
               subtitle={lesson.subtitle}
               status={getStatus(index)}
-              // TODO: open the lesson screen once it exists
+              onPress={
+                getStatus(index) === "current"
+                  ? () =>
+                      router.push({
+                        pathname: "/lesson/[id]",
+                        params: { id: lesson.id },
+                      })
+                  : undefined
+              }
             />
           ))}
         </View>
