@@ -46,6 +46,7 @@ function RootNavigator() {
   const clearLearningPath = useLearnStore((state) => state.clearLearningPath);
   const loadProfile = useProfileStore((state) => state.loadProfile);
   const clearProfile = useProfileStore((state) => state.clearProfile);
+  const needsUsername = useProfileStore((state) => state.needsUsername);
   const clearFriends = useFriendsStore((state) => state.clearFriends);
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
@@ -90,8 +91,13 @@ function RootNavigator() {
         <Stack.Screen name="(auth)" />
       </Stack.Protected>
 
-      {/* Only signed-in users can open these screens */}
-      <Stack.Protected guard={!!isSignedIn}>
+      {/* Users without a username (e.g. Google sign-ups) pick one first */}
+      <Stack.Protected guard={!!isSignedIn && needsUsername}>
+        <Stack.Screen name="choose-username" />
+      </Stack.Protected>
+
+      {/* Only signed-in users with a username can open these */}
+      <Stack.Protected guard={!!isSignedIn && !needsUsername}>
         <Stack.Screen name="choose-language" />
         <Stack.Screen name="(tabs)" />
         {/* Outside the tabs, so the lesson is full screen (no tab bar) */}

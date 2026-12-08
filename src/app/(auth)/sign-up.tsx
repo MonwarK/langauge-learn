@@ -20,26 +20,66 @@ import { TextField } from "@/components/ui/TextField";
 import { VerifyEmailForm } from "@/components/auth/VerifyEmailForm";
 import { colors } from "@/constants/colors";
 import { useGoogleAuth } from "@/hooks/useGoogleAuth";
+import {
+  isUsernameAvailable,
+  USERNAME_HINT,
+  USERNAME_PATTERN,
+} from "@/lib/username";
 
 export default function SignUp() {
   const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
+  const [usernameError, setUsernameError] = useState("");
+  const [isCheckingUsername, setIsCheckingUsername] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isVerifying, setIsVerifying] = useState(false);
 
   const { signUp, errors, fetchStatus } = useSignUp();
-  const isLoading = fetchStatus === "fetching";
+  const isLoading = fetchStatus === "fetching" || isCheckingUsername;
   const globalError = errors.global?.[0];
   const google = useGoogleAuth();
   const globalErrorMessage =
     globalError?.longMessage ?? globalError?.message ?? google.error;
 
+  // Usernames are lowercase, so convert as the user types.
+  const handleUsernameChange = (text: string) => {
+    setUsername(text.toLowerCase().trim());
+    setUsernameError("");
+  };
+
+  // Check the username before creating the account, so a taken one
+  // doesn't cost the user an email verification round.
+  const checkUsername = async () => {
+    if (!USERNAME_PATTERN.test(username)) {
+      setUsernameError(`Use ${USERNAME_HINT}.`);
+      return false;
+    }
+
+    setIsCheckingUsername(true);
+    try {
+      if (await isUsernameAvailable(username)) return true;
+      setUsernameError("That username is taken. Try another one.");
+    } catch (error) {
+      console.warn("Failed to check username:", error);
+      setUsernameError("We couldn't check this username. Please try again.");
+    } finally {
+      setIsCheckingUsername(false);
+    }
+    return false;
+  };
+
   // Step 1: create the account, then email a verification code.
   const handleCreateAccount = async () => {
+    if (!(await checkUsername())) return;
+
+    // Clerk copies unsafeMetadata onto the new user. The profile store
+    // saves it to Supabase on first sign-in (see loadProfile).
     const { error } = await signUp.password({
       emailAddress: email.trim(),
       password,
       firstName: name.trim() || undefined,
+      unsafeMetadata: { username },
     });
     if (error) return; // Field errors are shown from `errors` below.
 
@@ -134,6 +174,24 @@ export default function SignUp() {
                   autoComplete="name"
                   textContentType="name"
                 />
+                <View>
+                  <TextField
+                    size="lg"
+                    label="Username"
+                    placeholder="monwar_k"
+                    value={username}
+                    onChangeText={handleUsernameChange}
+                    error={usernameError}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    autoComplete="username-new"
+                    textContentType="username"
+                    maxLength={20}
+                  />
+                  {!usernameError && (
+                    <Text className="caption mt-2">{USERNAME_HINT}</Text>
+                  )}
+                </View>
                 <TextField
                   size="lg"
                   label="Email address"
