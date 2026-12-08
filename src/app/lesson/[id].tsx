@@ -36,6 +36,9 @@ export default function LessonScreen() {
   );
   const completeLesson = useLearnStore((state) => state.completeLesson);
   const refreshProfile = useProfileStore((state) => state.refreshProfile);
+  const languageId = useProfileStore(
+    (state) => state.profile?.current_language_id ?? "",
+  );
 
   // Questions are AI-generated the first time anyone opens the module.
   const { questions, isLoading, isGenerating, error } = useLessonQuestions(
@@ -128,7 +131,11 @@ export default function LessonScreen() {
         ? [question.before, question.words[question.correctIndex], question.after]
             .filter(Boolean)
             .join(" ")
-        : "";
+        : question.phrase;
+
+  // Speaking never costs a heart: a wrong try just shows the phrase, and the
+  // learner can tap the mic again. Once it’s right, the mic locks.
+  const handleSpeechResult = (correct: boolean) => setIsCorrect(correct);
 
   // Answers can't change once they've been checked.
   const selectAnswer = (index: number | null) => {
@@ -164,6 +171,7 @@ export default function LessonScreen() {
             {question.type === "mcq" && (
               <McqQuestion
                 question={question}
+                languageId={languageId}
                 selectedIndex={selectedIndex}
                 onSelect={selectAnswer}
               />
@@ -171,6 +179,7 @@ export default function LessonScreen() {
             {question.type === "fill-blank" && (
               <FillBlankQuestion
                 question={question}
+                languageId={languageId}
                 selectedIndex={selectedIndex}
                 onSelect={selectAnswer}
               />
@@ -180,13 +189,15 @@ export default function LessonScreen() {
                 // key resets the mic state for each new speaking question
                 key={question.id}
                 question={question}
-                onDone={goToNextQuestion}
+                languageId={languageId}
+                locked={isCorrect === true}
+                onResult={handleSpeechResult}
               />
             )}
           </View>
         </ScrollView>
 
-        {question.type === "speak" ? (
+        {question.type === "speak" && isCorrect === null ? (
           <Button
             title="I can’t speak right now"
             variant="secondary"

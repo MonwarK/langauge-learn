@@ -15,6 +15,8 @@ type ListeningPromptProps = {
    */
   size?: "sm" | "md" | "lg";
   onPlay?: () => void;
+  /** For cards with nothing to read aloud (e.g. an English grammar rule). */
+  hideSpeaker?: boolean;
 };
 
 export function ListeningPrompt({
@@ -22,19 +24,22 @@ export function ListeningPrompt({
   hint,
   size = "md",
   onPlay,
+  hideSpeaker = false,
 }: ListeningPromptProps) {
   if (size === "sm") {
     return (
       <View className="prompt-card--sm flex-row items-center gap-[18px]">
-        <Pressable
-          onPress={onPlay}
-          hitSlop={12}
-          accessibilityRole="button"
-          accessibilityLabel={`Play “${phrase}”`}
-          className="active:opacity-60"
-        >
-          <SpeakerIcon size={25} />
-        </Pressable>
+        {!hideSpeaker && (
+          <Pressable
+            onPress={onPlay}
+            hitSlop={12}
+            accessibilityRole="button"
+            accessibilityLabel={`Play “${phrase}”`}
+            className="active:opacity-60"
+          >
+            <SpeakerIcon size={25} />
+          </Pressable>
+        )}
         <Text className="flex-1 font-inter-semibold text-[22px] leading-[27px] text-ink">
           {phrase}
         </Text>
@@ -45,14 +50,16 @@ export function ListeningPrompt({
   if (size === "lg") {
     return (
       <View className="prompt-card--lg flex-row items-center gap-[17px]">
-        <Pressable
-          onPress={onPlay}
-          accessibilityRole="button"
-          accessibilityLabel={`Play “${phrase}”`}
-          className="size-[50px] items-center justify-center rounded-2xl bg-white active:opacity-80"
-        >
-          <SpeakerIcon />
-        </Pressable>
+        {!hideSpeaker && (
+          <Pressable
+            onPress={onPlay}
+            accessibilityRole="button"
+            accessibilityLabel={`Play “${phrase}”`}
+            className="size-[50px] items-center justify-center rounded-2xl bg-white active:opacity-80"
+          >
+            <SpeakerIcon />
+          </Pressable>
+        )}
         <View className="flex-1 pt-1">
           <Text className="font-inter-semibold text-[23px] leading-[26px] text-ink">
             {phrase}

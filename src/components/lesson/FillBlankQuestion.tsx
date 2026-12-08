@@ -4,9 +4,12 @@ import type { FillBlankQuestion as FillBlankQuestionData } from "@/types/lesson"
 
 import { ListeningPrompt } from "@/components/lesson/ListeningPrompt";
 import { WordChip } from "@/components/lesson/WordChip";
+import { speakAnswer, speakPhrase } from "@/lib/speech";
 
 type FillBlankQuestionProps = {
   question: FillBlankQuestionData;
+  /** Course language, e.g. "es", so words are read in the right voice. */
+  languageId: string;
   /** Index of the word placed in the blank, or null if it's empty. */
   selectedIndex: number | null;
   onSelect: (index: number | null) => void;
@@ -16,16 +19,30 @@ type FillBlankQuestionProps = {
 // and a word bank. Tap a word to place it; tap the blank to take it back.
 export function FillBlankQuestion({
   question,
+  languageId,
   selectedIndex,
   onSelect,
 }: FillBlankQuestionProps) {
   const placedWord =
     selectedIndex === null ? null : question.words[selectedIndex];
 
+  // The full sentence in the course language, with the right word filled in.
+  const answerSentence = [
+    question.before,
+    question.words[question.correctIndex],
+    question.after,
+  ].join(" ");
+
   return (
     // The card sits 1px lower here than on multiple choice, as in the design.
     <View className="pt-px">
-      <ListeningPrompt size="sm" phrase={question.phrase} />
+      {/* Reads `say` if the question has it, otherwise the full sentence. */}
+      <ListeningPrompt
+        size="sm"
+        phrase={question.phrase}
+        hideSpeaker={question.say === ""}
+        onPlay={() => speakPhrase(question.say ?? answerSentence, languageId)}
+      />
 
       <View className="mt-[31px] flex-row flex-wrap items-center gap-[13px]">
         <Text className="fill-blank__word">{question.before}</Text>
@@ -53,7 +70,10 @@ export function FillBlankQuestion({
             size="lg"
             word={word}
             chosen={selectedIndex === index}
-            onPress={() => onSelect(index)}
+            onPress={() => {
+              onSelect(index);
+              speakAnswer(word, languageId);
+            }}
           />
         ))}
       </View>
