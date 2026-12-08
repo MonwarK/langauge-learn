@@ -12,6 +12,17 @@ export function formatTimeAgo(isoDate: string): string {
   return days === 1 ? "1 day ago" : `${days} days ago`;
 }
 
+/** "Today", "Yesterday", "3 days ago" */
+export function formatDayLabel(isoDate: string): string {
+  const day = new Date(isoDate);
+  day.setHours(0, 0, 0, 0);
+  const days = Math.round((startOfToday().getTime() - day.getTime()) / 86400000);
+
+  if (days <= 0) return "Today";
+  if (days === 1) return "Yesterday";
+  return `${days} days ago`;
+}
+
 /** Local midnight today. */
 export function startOfToday(): Date {
   const date = new Date();

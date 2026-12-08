@@ -229,6 +229,28 @@
   @apply rounded-[10px] bg-stone-soft px-3.5 pb-[7px] pt-2;
 }
 
+/* Profile screen: avatar card, stat tiles, streak card, settings list */
+@utility profile-card {
+  @apply flex-row items-center gap-3.5 rounded-[20px] bg-primary-tint px-4 py-[17px];
+}
+/* White "#3 this week" pill on the profile card */
+@utility rank-pill {
+  @apply h-6 items-center justify-center rounded-full bg-white px-[9px];
+}
+@utility stat-card {
+  @apply flex-1 rounded-2xl bg-white px-[13px] py-3;
+}
+/* Large streak card: the text sits 3px above center, as in the design */
+@utility streak-card--lg {
+  @apply flex-row items-start gap-4 rounded-[20px] bg-accent pb-6 pl-[17px] pr-9 pt-[19px];
+}
+@utility settings-list {
+  @apply rounded-2xl bg-white px-4;
+}
+@utility settings-list__row {
+  @apply h-[52px] flex-row items-center gap-3 active:opacity-60;
+}
+
 /* Badge: square icon / number tile */
 @utility badge {
   @apply size-10 items-center justify-center rounded-xl;
@@ -256,6 +278,9 @@
 }
 @utility badge--primary-soft {
   @apply bg-primary-soft;
+}
+@utility badge--primary-tint {
+  @apply bg-primary-tint;
 }
 @utility badge--locked {
   @apply bg-white;

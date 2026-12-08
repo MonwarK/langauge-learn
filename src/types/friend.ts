@@ -21,6 +21,9 @@ export type FriendStatus = "none" | "friends" | "sent" | "received";
 /** Decides the icon and tile color of an activity row. */
 export type FriendActivityType = "streak" | "module" | "words" | "lesson";
 
+/** Every kind of activity row: friends' events plus your own lesson history. */
+export type ActivityRowType = FriendActivityType | "completed" | "review";
+
 /** A row from `activity_events` (written by the database, see migrations). */
 export type FriendActivity = Omit<Tables<"activity_events">, "type"> & {
   type: FriendActivityType;
