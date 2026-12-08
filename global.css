@@ -35,6 +35,11 @@
   /* Peach accent (not-started modules) */
   --color-peach: #fde2d4;
 
+  /* Leaderboard: your highlighted row and the first-place badge */
+  --color-primary-tint: #e8edff;
+  --color-primary-deep: #2444bd;
+  --color-gold-soft: #fef0c7;
+
   /* Feedback */
   --color-danger: #e5484d;
   --color-danger-soft: #fdecec;
@@ -194,6 +199,36 @@
   @apply font-inter-bold text-[25px] leading-8 text-white;
 }
 
+/* Standing hero card (leaderboard): text on the left, trophy tile on the right */
+@utility hero-card--standing {
+  @apply flex-row items-center gap-4 rounded-[14px] bg-primary px-[18px] py-[13px];
+}
+
+/* Leaderboard: white card of ranked rows */
+@utility leaderboard {
+  @apply rounded-[18px] bg-white p-2;
+}
+@utility leaderboard__divider {
+  @apply h-px bg-line;
+}
+@utility leaderboard-row {
+  @apply h-[73px] flex-row items-center px-2;
+}
+/* Your own row */
+@utility leaderboard-row--you {
+  @apply rounded-xl bg-primary-tint;
+}
+@utility leaderboard-row__rank {
+  @apply size-6 items-center justify-center rounded-full;
+}
+@utility leaderboard-row__rank--first {
+  @apply bg-gold-soft;
+}
+/* Grey "XP behind" card under the leaderboard */
+@utility leaderboard-tip {
+  @apply rounded-[10px] bg-stone-soft px-3.5 pb-[7px] pt-2;
+}
+
 /* Badge: square icon / number tile */
 @utility badge {
   @apply size-10 items-center justify-center rounded-xl;
@@ -203,6 +238,9 @@
 }
 @utility badge--lg {
   @apply size-12;
+}
+@utility badge--xl {
+  @apply size-[52px];
 }
 @utility badge--peach {
   @apply bg-peach;

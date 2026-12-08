@@ -15,6 +15,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
 import { useFriendsStore } from "@/store/friendsStore";
+import { useLeaderboardStore } from "@/store/leaderboardStore";
 import { useLearnStore } from "@/store/learnStore";
 import { useProfileStore } from "@/store/profileStore";
 
@@ -48,6 +49,9 @@ function RootNavigator() {
   const clearProfile = useProfileStore((state) => state.clearProfile);
   const needsUsername = useProfileStore((state) => state.needsUsername);
   const clearFriends = useFriendsStore((state) => state.clearFriends);
+  const clearLeaderboard = useLeaderboardStore(
+    (state) => state.clearLeaderboard,
+  );
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -72,8 +76,16 @@ function RootNavigator() {
       clearProfile();
       clearLearningPath();
       clearFriends();
+      clearLeaderboard();
     }
-  }, [user, loadProfile, clearProfile, clearLearningPath, clearFriends]);
+  }, [
+    user,
+    loadProfile,
+    clearProfile,
+    clearLearningPath,
+    clearFriends,
+    clearLeaderboard,
+  ]);
 
   useEffect(() => {
     if (fontError) console.warn("Failed to load fonts:", fontError);
