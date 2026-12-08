@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { ChevronRight, Plus } from "lucide-react-native";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import {
   Pressable,
   RefreshControl,
@@ -33,8 +33,10 @@ export default function Friends() {
   const friendships = useFriendsStore((state) => state.friendships);
   const activities = useFriendsStore((state) => state.activities);
   const weeklyLessons = useFriendsStore((state) => state.weeklyLessons);
-  const isLoading = useFriendsStore((state) => state.isLoading);
   const loadFriends = useFriendsStore((state) => state.loadFriends);
+  // Only true while the user pulls to refresh, not during focus reloads.
+  // (Setting `refreshing` from code makes iOS push the list down.)
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const friends = userId ? getFriends(friendships, userId) : [];
   const visibleFriends = friends.slice(0, VISIBLE_FRIENDS);
@@ -49,6 +51,13 @@ export default function Friends() {
   // Reload every time the tab is opened, so new activity shows up.
   useFocusEffect(refresh);
 
+  const handlePullToRefresh = async () => {
+    if (!userId) return;
+    setIsRefreshing(true);
+    await loadFriends(userId);
+    setIsRefreshing(false);
+  };
+
   const getLanguageName = (languageId: string | null) =>
     languages.find((language) => language.id === languageId)?.name ?? "";
 
@@ -62,8 +71,8 @@ export default function Friends() {
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
-            refreshing={isLoading && friendships.length > 0}
-            onRefresh={refresh}
+            refreshing={isRefreshing}
+            onRefresh={handlePullToRefresh}
             tintColor={colors.primary}
           />
         }

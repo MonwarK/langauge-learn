@@ -1,7 +1,7 @@
 import { useFocusEffect } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { Trophy } from "lucide-react-native";
-import { Fragment, useCallback } from "react";
+import { Fragment, useCallback, useState } from "react";
 import {
   ActivityIndicator,
   RefreshControl,
@@ -27,8 +27,10 @@ export default function League() {
   const languages = useLearnStore((state) => state.languages);
   const entries = useLeaderboardStore((state) => state.entries);
   const isLoaded = useLeaderboardStore((state) => state.isLoaded);
-  const isLoading = useLeaderboardStore((state) => state.isLoading);
   const loadLeaderboard = useLeaderboardStore((state) => state.loadLeaderboard);
+  // Only true while the user pulls to refresh, not during focus reloads.
+  // (Setting `refreshing` from code makes iOS push the list down.)
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const refresh = useCallback(() => {
     if (userId) loadLeaderboard(userId);
@@ -36,6 +38,13 @@ export default function League() {
 
   // Reload every time the tab is opened, so new XP shows up.
   useFocusEffect(refresh);
+
+  const handlePullToRefresh = async () => {
+    if (!userId) return;
+    setIsRefreshing(true);
+    await loadLeaderboard(userId);
+    setIsRefreshing(false);
+  };
 
   const myIndex = entries.findIndex((entry) => entry.profile.id === userId);
   const me = entries[myIndex];
@@ -52,8 +61,8 @@ export default function League() {
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
-            refreshing={isLoading && isLoaded}
-            onRefresh={refresh}
+            refreshing={isRefreshing}
+            onRefresh={handlePullToRefresh}
             tintColor={colors.primary}
           />
         }
