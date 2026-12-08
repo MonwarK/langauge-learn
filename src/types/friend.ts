@@ -1,31 +1,33 @@
-import type { ImageSourcePropType } from "react-native";
+import type { Tables } from "@/types/database";
 
-import type { LanguageId } from "@/types/language";
+/** The public profile fields we show for other users. */
+export type PublicProfile = Pick<
+  Tables<"profiles">,
+  "id" | "display_name" | "avatar_url" | "current_language_id"
+>;
 
-export type Friend = {
-  id: string;
-  name: string;
-  /** The language this friend is learning. */
-  languageId: LanguageId;
-  avatar: ImageSourcePropType;
+/** A row from `friendships`, with both people's profiles attached. */
+export type Friendship = Pick<
+  Tables<"friendships">,
+  "id" | "status" | "requester_id" | "addressee_id" | "created_at"
+> & {
+  requester: PublicProfile;
+  addressee: PublicProfile;
 };
 
-/** Decides the icon and tile color of an activity row. */
-export type FriendActivityType = "streak" | "module" | "words";
+/** How the signed-in user relates to another person. */
+export type FriendStatus = "none" | "friends" | "sent" | "received";
 
-export type FriendActivity = {
-  id: string;
-  friendId: string;
+/** Decides the icon and tile color of an activity row. */
+export type FriendActivityType = "streak" | "module" | "words" | "lesson";
+
+/** A row from `activity_events` (written by the database, see migrations). */
+export type FriendActivity = Omit<Tables<"activity_events">, "type"> & {
   type: FriendActivityType;
-  title: string;
-  description: string;
-  /** Mock relative time, e.g. "12 min ago". */
-  timeAgo: string;
 };
 
 export type WeeklyChallenge = {
   title: string;
   description: string;
-  current: number;
   total: number;
 };

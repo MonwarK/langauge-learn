@@ -14,6 +14,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
+import { useFriendsStore } from "@/store/friendsStore";
 import { useLearnStore } from "@/store/learnStore";
 import { useProfileStore } from "@/store/profileStore";
 
@@ -45,6 +46,7 @@ function RootNavigator() {
   const clearLearningPath = useLearnStore((state) => state.clearLearningPath);
   const loadProfile = useProfileStore((state) => state.loadProfile);
   const clearProfile = useProfileStore((state) => state.clearProfile);
+  const clearFriends = useFriendsStore((state) => state.clearFriends);
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -68,8 +70,9 @@ function RootNavigator() {
     } else {
       clearProfile();
       clearLearningPath();
+      clearFriends();
     }
-  }, [user, loadProfile, clearProfile, clearLearningPath]);
+  }, [user, loadProfile, clearProfile, clearLearningPath, clearFriends]);
 
   useEffect(() => {
     if (fontError) console.warn("Failed to load fonts:", fontError);
@@ -93,6 +96,7 @@ function RootNavigator() {
         <Stack.Screen name="(tabs)" />
         {/* Outside the tabs, so the lesson is full screen (no tab bar) */}
         <Stack.Screen name="lesson/[id]" />
+        <Stack.Screen name="add-friends" />
       </Stack.Protected>
     </Stack>
   );

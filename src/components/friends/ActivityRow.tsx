@@ -12,6 +12,7 @@ const ACTIVITY_STYLES: Record<
   streak: { icon: Flame, iconSize: 18, badgeClassName: "badge--peach" },
   module: { icon: Check, iconSize: 16, badgeClassName: "badge--lime" },
   words: { icon: BookOpen, iconSize: 17, badgeClassName: "badge--primary-soft" },
+  lesson: { icon: BookOpen, iconSize: 17, badgeClassName: "badge--primary-soft" },
 };
 
 type ActivityRowProps = {

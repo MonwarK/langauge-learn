@@ -273,6 +273,23 @@
   @apply font-inter-semibold text-[11px] text-stone;
 }
 
+/* Pill button: small action next to a person (Add, Accept, Remove...) */
+@utility pill-button {
+  @apply h-9 min-w-[72px] items-center justify-center rounded-full px-4 active:opacity-70;
+}
+@utility pill-button--primary {
+  @apply bg-primary;
+}
+@utility pill-button--secondary {
+  @apply bg-stone-soft;
+}
+@utility pill-button__label--primary {
+  @apply font-inter-semibold text-[13px] text-white;
+}
+@utility pill-button__label--secondary {
+  @apply font-inter-semibold text-[13px] text-stone;
+}
+
 /* Typography */
 @utility overline {
   @apply font-inter-semibold text-[10px] uppercase tracking-wider;

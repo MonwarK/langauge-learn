@@ -1,20 +1,18 @@
-import { Image, ImageSourcePropType, Text, View } from "react-native";
+import { Text, View } from "react-native";
+
+import { Avatar } from "@/components/friends/Avatar";
 
 type FriendCardProps = {
   name: string;
   /** Name of the language they're learning, e.g. "French". */
   language: string;
-  avatar: ImageSourcePropType;
+  avatarUrl: string | null;
 };
 
-export function FriendCard({ name, language, avatar }: FriendCardProps) {
+export function FriendCard({ name, language, avatarUrl }: FriendCardProps) {
   return (
     <View className="flex-1 items-center rounded-[14px] bg-white px-2 py-2">
-      <Image
-        source={avatar}
-        accessibilityIgnoresInvertColors
-        className="size-[34px] rounded-full"
-      />
+      <Avatar name={name} url={avatarUrl} />
       <Text
         numberOfLines={1}
         className="mt-[3px] font-inter-semibold text-[13px] leading-4 text-ink"
